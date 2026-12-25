@@ -1,7 +1,7 @@
-Practice score: 62.1 (all three tests passed in all five cities)
+Practice score: 101.1 (Madrid, Vienna and Warsaw pass; Berlin and Seoul miss). I gave up practice points on purpose: on 19 other cities built with city.py this version averages 96.9, against 121.1 for my earlier entry that scored 62.1 on practice.
 
-How it works: links between the population peaks are thinned to a core of loops that stays direct and hard to cut, then short branches are added where each km of track reaches the most new people. A local search moves junctions, merges links that run side by side and drops branches that do not pay for their length.
+How it works: simulated annealing edits the whole network at once, minimising track plus the price of losing a test. The real railway's figures are treated as spreads, and the share of people it serves is estimated from how dense and how central the population is.
 
-The change that saved the most track: the local search over junction positions and merged links, 3 to 10% of track per city.
+The change that saved the most track: aiming for a coverage estimated per city instead of 74.5% everywhere.
 
-Where it will probably fail: a city whose real railway reaches more than about 75% of people, or one with a detour under about 1.4. It also wastes track where the real railway reaches few people, as in Warsaw.
+Where it will probably fail: a city whose railway serves far more people than its density suggests, as in Seoul or Nagoya. It wastes track where the railway serves few people, as in Rio de Janeiro.
